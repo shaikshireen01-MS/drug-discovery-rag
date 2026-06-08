@@ -1,0 +1,58 @@
+[
+  {
+    "id": "doc_001",
+    "source": "Munnangi et al. (2026) - Next Materials, Elsevier",
+    "title": "AI-assisted theory-guided electrolyte screening via DFT descriptors",
+    "text": "We present a machine learning framework for accelerating electrolyte screening using density functional theory (DFT) descriptors. The pipeline integrates quantum chemical features — HOMO-LUMO gap, ionization potential, electron affinity, and solvation free energy — with ensemble ML models to predict electrochemical stability windows. Random Forest and XGBoost regressors achieved R² > 0.91 on hold-out test sets across 1,240 candidate molecules. Bayesian uncertainty quantification (Monte Carlo Dropout) was applied to rank candidates by predicted stability while providing calibrated confidence intervals, reducing wet-lab screening costs by an estimated 60%.",
+    "keywords": ["DFT", "electrolyte", "HOMO-LUMO", "XGBoost", "uncertainty quantification", "electrochemical stability"]
+  },
+  {
+    "id": "doc_002",
+    "source": "Sk. Shireen et al. (2026) - GitHub Pre-print",
+    "title": "ML-driven virtual screening with Bayesian uncertainty quantification: Hantavirus inhibitor discovery",
+    "text": "This study develops a probabilistic ML pipeline for identifying novel hantavirus inhibitors from large compound libraries. We use Morgan circular fingerprints (radius=2, 2048 bits) combined with RDKit physicochemical descriptors as molecular features. An ensemble of Random Forest and Gradient Boosting classifiers is trained on known antiviral activity data from ChEMBL. Bayesian uncertainty quantification via Monte Carlo Dropout provides confidence scores for each prediction. The top-50 ranked candidates showed 78% consistency with molecular docking validation using AutoDock Vina. SHAP analysis revealed that LogP, topological polar surface area (TPSA), and rotatable bond count are the most influential features for antiviral activity prediction.",
+    "keywords": ["hantavirus", "virtual screening", "Morgan fingerprints", "SHAP", "AutoDock Vina", "antiviral", "Bayesian", "ChEMBL"]
+  },
+  {
+    "id": "doc_003",
+    "source": "Sk. Md. Nayeem, Sk. Shireen et al. (2026) - IJSRST",
+    "title": "Structure-to-property prediction in binary liquid mixtures using ML",
+    "text": "Binary liquid mixture density prediction is a critical challenge in thermophysical chemistry. We apply machine learning regression to predict excess molar volumes and mixture densities from molecular structure alone, eliminating the need for experimental measurements in early-stage formulation. Morgan fingerprints encode molecular topology; RDKit descriptors capture bulk physicochemical properties. LightGBM outperformed Random Forest, XGBoost, and MLP baselines with MAE = 0.0023 g/cm³ on a curated dataset of 800+ mixture pairs. SHAP waterfall plots revealed molar mass ratio and hydrogen bonding capacity as dominant predictors. This approach enables rapid screening of novel solvent mixtures for pharmaceutical and industrial applications.",
+    "keywords": ["binary mixture", "density prediction", "LightGBM", "SHAP", "thermophysical", "excess molar volume", "molecular fingerprints"]
+  },
+  {
+    "id": "doc_004",
+    "source": "Background Literature - Drug Discovery ML Review",
+    "title": "Retrieval-Augmented Generation for Scientific Literature in Drug Discovery",
+    "text": "Retrieval-Augmented Generation (RAG) combines dense retrieval with large language model generation to answer domain-specific questions grounded in a curated knowledge base. In drug discovery, RAG systems retrieve relevant passages from compound databases, clinical trial reports, and research papers, then condition an LLM response on retrieved context. This reduces hallucination rates by over 40% compared to direct LLM prompting and improves factual accuracy on molecular property questions. Chunking strategies (sentence-level vs. paragraph-level), embedding model choice (domain-specific vs. general), and retrieval k (top-k passages) are key hyperparameters. BioMedBERT and PubMedBERT show 12–18% retrieval accuracy gains over general-purpose embeddings on biomedical corpora.",
+    "keywords": ["RAG", "retrieval-augmented generation", "LLM", "hallucination", "BioMedBERT", "drug discovery", "chunking", "embedding"]
+  },
+  {
+    "id": "doc_005",
+    "source": "Background Literature - Molecular ML Methods",
+    "title": "Graph Neural Networks and Transformer Models for Molecular Property Prediction",
+    "text": "Graph Neural Networks (GNNs) treat molecules as graphs — atoms as nodes, bonds as edges — enabling end-to-end learning of molecular representations. Message Passing Neural Networks (MPNNs) propagate atom-level features across bond neighborhoods to produce a global molecular embedding. Transformer-based models such as ChemBERTa and MolBERT pre-trained on SMILES strings achieve state-of-the-art performance on ADMET property prediction benchmarks (Tox21, BBBP, SIDER). For virtual screening, GNN-based models outperform traditional fingerprint methods by 8–15% AUC on DUD-E benchmark datasets. Transfer learning from large unlabeled molecular databases to small labeled assay datasets addresses the perennial data scarcity challenge in drug discovery.",
+    "keywords": ["GNN", "graph neural network", "MPNN", "ChemBERTa", "SMILES", "ADMET", "Tox21", "transfer learning", "molecular representation"]
+  },
+  {
+    "id": "doc_006",
+    "source": "Background Literature - ADMET Prediction",
+    "title": "ADMET Property Prediction: Absorption, Distribution, Metabolism, Excretion, Toxicity",
+    "text": "ADMET properties determine whether a drug candidate can reach its target safely and effectively. Absorption is modeled via Caco-2 permeability and human intestinal absorption (HIA) datasets. Distribution is characterized by blood-brain barrier (BBB) penetration and plasma protein binding (PPB). Metabolic stability predictions use CYP450 enzyme inhibition datasets (CYP3A4, CYP2D6, CYP2C9). Excretion is estimated via half-life and clearance models. Toxicity screening uses hERG cardiotoxicity, AMES mutagenicity, and DILI (drug-induced liver injury) datasets. Multi-task learning across these endpoints improves generalization by 15–25% over single-task models. The FDA's approved drug space provides positive labels; ZINC database inactive compounds provide negatives.",
+    "keywords": ["ADMET", "Caco-2", "blood-brain barrier", "CYP450", "hERG", "AMES", "DILI", "multi-task learning", "drug likeness"]
+  },
+  {
+    "id": "doc_007",
+    "source": "Background Literature - Vector Databases",
+    "title": "Vector Similarity Search for Scientific Knowledge Retrieval",
+    "text": "Vector databases store dense numerical representations (embeddings) of text chunks, enabling semantic similarity search via cosine similarity or dot-product distance. For a RAG pipeline, each document chunk is embedded using a language model encoder (e.g., sentence-transformers, OpenAI text-embedding-ada-002, or domain-specific models), stored in a vector index (FAISS, Chroma, Pinecone, Weaviate), and retrieved at query time by finding the k nearest neighbor embeddings to the query embedding. FAISS (Facebook AI Similarity Search) supports exact and approximate nearest neighbor (ANN) search with IVF and HNSW indexing, scaling to billions of vectors. For research-scale RAG systems (< 100K chunks), in-memory FAISS with cosine similarity provides sub-millisecond retrieval with no infrastructure overhead.",
+    "keywords": ["vector database", "FAISS", "Chroma", "cosine similarity", "embeddings", "semantic search", "nearest neighbor", "RAG retrieval"]
+  },
+  {
+    "id": "doc_008",
+    "source": "Patent Application IN 202541103130",
+    "title": "ML-Based Electrolyte Formulation Screening System",
+    "text": "This invention discloses a computational system and method for high-throughput screening of electrolyte formulations using machine learning models trained on DFT-derived molecular descriptors. The system comprises: (a) a molecular descriptor computation module using open-source quantum chemistry software, (b) an ensemble ML prediction engine for electrochemical window estimation, (c) a Bayesian uncertainty quantification layer for confidence-ranked candidate output, and (d) a retrieval interface enabling chemists to query candidate properties using natural language. The invention reduces electrolyte development timelines from months to days, applicable in lithium-ion battery, supercapacitor, and redox-flow battery manufacturing contexts.",
+    "keywords": ["patent", "electrolyte screening", "DFT descriptors", "uncertainty quantification", "lithium-ion battery", "natural language query", "high-throughput"]
+  }
+]
